@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SaaS Analytics Dashboard
 
-## Getting Started
+A production-ready, multi-tenant SaaS analytics dashboard built with Next.js 14 App Router, Prisma, NextAuth.js v5, and Docker.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Multi-tenancy**: Path-based tenant isolation `/tenants/[slug]`.
+- **Authentication**: Secure login with NextAuth.js v5 and RBAC (Admin/Member).
+- **Dashboard**: Parallel routes for simultaneous view loading.
+- **Performance**: Streaming UI with React Server Components and Suspense.
+- **Interactivity**: Server Actions for mutations and Intercepting Routes for modals.
+- **Real-time**: Server-Sent Events (SSE) for live updates.
+- **Data Management**: Server-side search, pagination, and CSV export.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup Instructions
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Prerequisites**: Ensure Docker and Docker Compose are installed and running.
+2. **Environment Variables**: Copy `.env.example` to `.env`. The default values work with the provided Docker setup.
+3. **Start Application**:
+   ```bash
+   docker-compose up -d --build
+   ```
+   This command starts the PostgreSQL database and the Next.js application. The database is automatically seeded.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. **Access Dashboard**:
+   - Open [http://localhost:3000](http://localhost:3000)
+   - Login with credentials from `submission.json`:
+     - **Admin**: `admin@test.com` / `password123`
+     - **Member**: `member@test.com` / `password123`
 
-## Learn More
+## Architecture
 
-To learn more about Next.js, take a look at the following resources:
+- **Database**: PostgreSQL with Prisma ORM.
+- **Auth**: NextAuth.js v5 using Credentials provider (checking against seeded database).
+- **Styling**: Tailwind CSS.
+- **Containerization**: Multi-stage Docker build for optimized production images.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/app`: Next.js 14 App Router source code.
+- `/prisma`: Database schema and seed script.
+- `/types`: TypeScript type definitions.
